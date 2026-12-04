@@ -22,6 +22,19 @@ npm run validate      # check all data files against the schema
 npm run typecheck
 ```
 
+**Desktop icon (macOS):** `scripts/open-hub.sh` starts the dashboard server if it isn't running
+(logging to `~/Library/Logs/professional-hub.log`) and opens it in your browser. To make a
+clickable app for it:
+
+```bash
+osacompile -o ~/Desktop/"Professional Hub.app" -e 'do shell script "'"$PWD"'/scripts/open-hub.sh > /dev/null 2>&1 &"'
+```
+
+**LinkedIn posts:** the dashboard's *LinkedIn posts* page lists posts shown as cards on the
+website's LinkedIn channel. Paste the post's link (or its whole *Embed* snippet) and the text to
+show; the date is read from the link. LinkedIn has no feed API for personal profiles, so posts are
+added by hand.
+
 Requires Node 22+ and a TeX distribution with `latexmk` and `xelatex` (fonts are bundled in `cv/fonts/`).
 On a fresh clone, copy `data/private.example.yaml` to `data/private.yaml`.
 
@@ -44,7 +57,7 @@ out and prints "Available upon request" for references.
 ## Website (Jekyll, academic-homepage template)
 `data/site.yaml` points at your local clone of the website repo. The hub **owns** these paths there and
 rewrites them on every sync: `_data/profile.yml`, `_data/authors.yml`, `_data/navigation.yml`,
-`_data/events.yml`, `events.html`, `_news/`, `_publications/`, `assets/images/events/` and the CV PDF. Everything else (layouts, styles, images, `_data/display.yml`) is yours to edit by hand.
+`_data/events.yml`, `_data/projects.yml`, `_data/posts.yml`, `events.html`, `_news/`, `_publications/`, `assets/images/events/`, `assets/images/posts/` and the CV PDF. Everything else (layouts, styles, images, `_data/display.yml`) is yours to edit by hand.
 
 Per-item flags work across all data files: `cv: false` (website only), `site: false` (CV only),
 `web: {...}` (website-only field overrides) and `blind: {...}` (blind-mode overrides).

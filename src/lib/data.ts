@@ -1,3 +1,4 @@
+import { parseLinkedIn } from "./linkedin.ts";
 import { readFileSync, existsSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { parse } from "yaml";
@@ -82,6 +83,12 @@ function crossChecks(d: Partial<HubData>): string[] {
     for (const p of e.photos)
       if (!existsSync(join(ROOT, "media", "events", p.file)))
         problems.push(`events.yaml → ${e.id}: photo "${p.file}" is missing from media/events/`);
+  for (const [i, p] of (d.posts ?? []).entries()) {
+    if (!p.date && !parseLinkedIn(p.url))
+      problems.push(`posts.yaml → post ${i + 1}: can't read a date from the link; paste the post's link or set date`);
+    if (p.image && !existsSync(join(ROOT, "media", "events", p.image)))
+      problems.push(`posts.yaml → post ${i + 1}: image "${p.image}" is missing from media/events/`);
+  }
   for (const name of ["education", "publications", "experience", "projects", "events"] as const) {
     const seen = new Set<string>();
     for (const item of d[name] ?? []) {

@@ -151,7 +151,7 @@ export function Field({ name, schema, value, onChange, required }: FieldProps) {
     const s = value === undefined || value === null ? "" : String(value);
     const long = LONG.has(name) || s.length > 80 || s.includes("\n");
     const set = (t: string) => onChange(t === "" ? undefined : t);
-    if (name === "file" && /\.jpg$/.test(s))
+    if ((name === "file" || name === "image") && /\.jpg$/.test(s))
       return (
         <div className="field wide photo-field">
           {label}
@@ -197,6 +197,8 @@ export function Field({ name, schema, value, onChange, required }: FieldProps) {
 export function ObjectFields({ schema, value, onChange, nested = true }: { schema: JsonSchema; value: Obj; onChange: (v: Obj) => void; nested?: boolean }) {
   const props = Object.entries(schema.properties ?? {});
   const set = (key: string, v: Value) => {
+    // Pasting a LinkedIn "Embed this post" snippet into a link field keeps just its src URL.
+    if (typeof v === "string" && /<iframe/i.test(v)) v = v.match(/src="([^"]+)"/i)?.[1]?.replace(/\?.*$/, "") ?? v;
     const next = { ...value };
     if (v === undefined) delete next[key];
     else next[key] = v;
@@ -217,6 +219,11 @@ export function ObjectFields({ schema, value, onChange, nested = true }: { schem
           <button type="button" className="small" onClick={() => set("date", post.date)}>
             Use the LinkedIn post's date ({post.date})
           </button>
+        </div>
+      )}
+      {"by" in (schema.properties ?? {}) && typeof value.url === "string" && value.url && !value.date && (
+        <div className="field wide small muted">
+          {parseLinkedIn(value.url) ? `Posted ${parseLinkedIn(value.url)!.date} (read from the link)` : "Can't read a date from this link; paste the post's own link or fill in the date."}
         </div>
       )}
       {typeof value.linkedin === "string" && value.linkedin && !post && (

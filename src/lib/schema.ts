@@ -175,6 +175,15 @@ export const NewsItem = z.object({
   ...flags,
 });
 
+export const Post = z.object({
+  url: z.string().describe("Link to the LinkedIn post (Copy link to post, or the src of its Embed code)"),
+  date: DateStr.optional().describe("Leave empty: it is read from the link"),
+  text: z.string().describe("What the card shows: the post's text, or a short excerpt (markdown allowed)"),
+  by: z.string().optional().describe("Who posted it, if it wasn't you (e.g. a reshare about your work)"),
+  image: z.string().optional().describe("Optional photo for the card: a path under media/events/, e.g. an event photo"),
+  ...flags,
+});
+
 export const Photo = z.object({
   file: z.string().describe("Path under media/events/ (set automatically when you add photos from the inbox)"),
   caption: z.string().optional(),
@@ -238,13 +247,14 @@ export const files = {
   people: z.array(Person),
   news: z.array(NewsItem),
   events: z.array(Event),
+  posts: z.array(Post),
   site: Site,
   private: Private,
 } as const;
 
 export type FileName = keyof typeof files;
 /** Files that may be absent (a fresh clone of the public repo has no private.yaml). */
-export const optionalFiles: ReadonlySet<FileName> = new Set(["private", "people", "news", "events"]);
+export const optionalFiles: ReadonlySet<FileName> = new Set(["private", "people", "news", "events", "posts"]);
 
 export type HubData = { [K in FileName]: z.output<(typeof files)[K]> };
 export type PublicationT = z.output<typeof Publication>;
@@ -252,3 +262,4 @@ export type ExperienceT = z.output<typeof Experience>;
 export type EducationT = z.output<typeof Education>;
 export type ReferenceT = z.output<typeof Reference>;
 export type EventT = z.output<typeof Event>;
+export type PostT = z.output<typeof Post>;

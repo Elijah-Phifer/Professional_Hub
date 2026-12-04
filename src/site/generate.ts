@@ -4,6 +4,7 @@ import { join, resolve, dirname } from "node:path";
 import { stringify } from "yaml";
 import { ROOT, resolveFor } from "../lib/data.ts";
 import type { HubData, PublicationT, EventT } from "../lib/schema.ts";
+import { parseLinkedIn } from "../lib/linkedin.ts";
 import { MEDIA_DIR } from "../media/inbox.ts";
 import { mdHtml, mdPlain, paragraphs, shortRange, escHtml } from "../lib/html.ts";
 import { pdfPath } from "../cv/build.ts";
@@ -19,6 +20,8 @@ export function siteRepo(data: HubData): string {
 
 /** Where event photos go in the website repo. */
 const EVENT_IMAGES = "assets/images/events";
+/** Where LinkedIn post card photos go. */
+const POST_IMAGES = "assets/images/posts";
 
 export function managedPaths(data: HubData): string[] {
   return [
@@ -27,6 +30,8 @@ export function managedPaths(data: HubData): string[] {
     "_data/navigation.yml",
     "_data/events.yml",
     "_data/projects.yml",
+    "_data/posts.yml",
+    POST_IMAGES,
     "events.html",
     "_news",
     "_publications",
@@ -182,6 +187,34 @@ export function projectsYml(d: HubData): string {
   return HEADER + stringify(projects, { lineWidth: 0 });
 }
 
+function clip(s: string, n: number): string {
+  return s.length <= n ? s : s.slice(0, s.lastIndexOf(" ", n)).replace(/[,;:.]$/, "") + "…";
+}
+
+/** Embed links (…/embed/feed/update/urn:li:ugcPost:ID) become normal post links visitors can open. */
+function postLink(url: string): string {
+  const m = url.match(/urn:li:(activity|ugcPost|share):(\d+)/);
+  return m && /\/embed\//.test(url) ? `https://www.linkedin.com/feed/update/urn:li:${m[1]}:${m[2]}/` : url.trim();
+}
+
+export function postsYml(d: HubData): string {
+  const posts = d.posts
+    .map((p) => ({ p, date: p.date ?? parseLinkedIn(p.url)?.date ?? "" }))
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .map(({ p, date }) =>
+      compact({
+        url: postLink(p.url),
+        date,
+        date_long: longDate(date),
+        text: paragraphs(p.text),
+        excerpt: clip(mdPlain(p.text).replace(/\s+/g, " "), 120),
+        by: p.by,
+        image: p.image && `/${POST_IMAGES}/${p.image}`,
+      }),
+    );
+  return HEADER + stringify(posts, { lineWidth: 0 });
+}
+
 export function navigationYml(d: HubData): string {
   return HEADER + stringify({ pages: d.site.navigation }, { lineWidth: 0 });
 }
@@ -255,10 +288,11 @@ export async function generateSite(raw: HubData): Promise<GenerateResult> {
   files.set("_data/events.yml", eventsYml(d));
   files.set("_data/navigation.yml", navigationYml(d));
   files.set("_data/projects.yml", projectsYml(d));
+  files.set("_data/posts.yml", postsYml(d));
   files.set("events.html", EVENTS_PAGE);
 
   // The collections are fully hub-owned: clear them so deleted items disappear from the site.
-  for (const dir of ["_news", "_publications", EVENT_IMAGES]) await rm(join(repo, dir), { recursive: true, force: true });
+  for (const dir of ["_news", "_publications", EVENT_IMAGES, POST_IMAGES]) await rm(join(repo, dir), { recursive: true, force: true });
   for (const [rel, content] of files) {
     await mkdir(dirname(join(repo, rel)), { recursive: true });
     await writeFile(join(repo, rel), content);
@@ -273,6 +307,14 @@ export async function generateSite(raw: HubData): Promise<GenerateResult> {
         await mkdir(dirname(join(repo, EVENT_IMAGES, rel)), { recursive: true });
         await copyFile(src, join(repo, EVENT_IMAGES, rel));
       }
+    }
+
+  for (const p of d.posts)
+    if (p.image) {
+      const src = join(MEDIA_DIR, p.image);
+      if (!existsSync(src)) throw new Error(`LinkedIn post: image ${p.image} is missing from media/events/`);
+      await mkdir(dirname(join(repo, POST_IMAGES, p.image)), { recursive: true });
+      await copyFile(src, join(repo, POST_IMAGES, p.image));
     }
 
   const cv = pdfPath("public", raw);

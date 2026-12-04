@@ -11,6 +11,7 @@ const NAV: { group: string; pages: Page[] }[] = [
     pages: [
       { id: "profile", label: "Profile", file: "profile" },
       { id: "news", label: "News", file: "news", hint: "Website news feed. Newest on top." },
+      { id: "posts", label: "LinkedIn posts", file: "posts", hint: "Shown as cards on the website's LinkedIn channel. Paste a post's link; the date is read from it." },
       { id: "photos", label: "Photos inbox" },
       { id: "events", label: "Events", file: "events", hint: "Each event gets a photo gallery on the website's Events page." },
       { id: "publications", label: "Publications", file: "publications" },

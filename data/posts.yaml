@@ -1,0 +1,14 @@
+# LinkedIn posts shown as cards on the website (home screen "LinkedIn" channel + Feed screen).
+# Paste a post's link (or the src="…" from its Embed code); the date is read from it.
+# text is what the card shows: paste the post itself or write a short excerpt.
+
+- url: https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7526395873379926016
+  text: |-
+    Spoke with 9th and 10th graders at **STEM Day at the LSU University Laboratory School** about careers in computer science beyond web development. They asked sharp questions about AI, quantum computing and Q-day, and I shared my own non-linear path: an evolutionary biology lab, internships in agricultural insurance and government, research in software engineering and robotics, tutoring, and managing a farmers market.
+
+    Thanks to UHigh, Dr. Felipe Fronchetti, and my RISE Lab colleagues Alexis Harvey, Helena Schuler and Ruba Alsmadi.
+
+- url: https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7467630268099657729
+  by: Ibrahim (Abe) Baggili
+  text: |-
+    **Best Paper award** at the 8th Robotics Software Engineering Workshop (RoSE), co-hosted with IEEE ICRA, for *The Walking Packages: A Survival Analysis of ROS Repositories*, led by Juliana Freitas and me with Dr. Felipe Fronchetti at the LSU RISE Lab.
