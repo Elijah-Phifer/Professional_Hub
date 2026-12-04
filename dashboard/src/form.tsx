@@ -1,10 +1,14 @@
-import { useState } from "react";
+import { createContext, useContext, useState } from "react";
 import type { JsonSchema } from "./api.ts";
+import { parseLinkedIn } from "../../src/lib/linkedin.ts";
 
 /**
  * Forms generated from the hub's JSON Schemas (exported from the zod schemas in src/lib/schema.ts).
  * Add a field to the schema and it appears here.
  */
+
+/** Field name → allowed values, offered as a dropdown (e.g. publication groups from settings). */
+export const Choices = createContext<Record<string, string[]>>({});
 
 type Value = unknown;
 type Obj = Record<string, unknown>;
@@ -124,10 +128,41 @@ export function Field({ name, schema, value, onChange, required }: FieldProps) {
         />
       </label>
     );
+  const choices = useContext(Choices)[name];
+  if ((k === "string" || k === "any") && choices?.length) {
+    const s = value === undefined || value === null ? "" : String(value);
+    const options = s && !choices.includes(s) ? [s, ...choices] : choices;
+    return (
+      <label className="field">
+        {label}
+        <select value={s} onChange={(e) => onChange(e.target.value || undefined)}>
+          {!s && <option value="">Choose…</option>}
+          {options.map((o) => (
+            <option key={o} value={o}>
+              {o}
+              {!choices.includes(o) ? " (not defined in settings!)" : ""}
+            </option>
+          ))}
+        </select>
+      </label>
+    );
+  }
   if (k === "string" || k === "any") {
     const s = value === undefined || value === null ? "" : String(value);
     const long = LONG.has(name) || s.length > 80 || s.includes("\n");
     const set = (t: string) => onChange(t === "" ? undefined : t);
+    if (name === "file" && /\.jpg$/.test(s))
+      return (
+        <div className="field wide photo-field">
+          {label}
+          <div className="photo-row">
+            <a href={`/api/media/${s}`} target="_blank" rel="noreferrer">
+              <img src={`/api/media/${s.replace(/([^/]+)$/, "thumbs/$1")}`} alt="" />
+            </a>
+            <code className="small muted">{s}</code>
+          </div>
+        </div>
+      );
     return (
       <label className={`field ${long ? "wide" : ""}`}>
         {label}
@@ -170,12 +205,23 @@ export function ObjectFields({ schema, value, onChange, nested = true }: { schem
   const render = ([key, s]: [string, JsonSchema]) => (
     <Field key={key} name={key} schema={s} value={value[key]} required={schema.required?.includes(key)} onChange={(v) => set(key, v)} />
   );
+  const post = typeof value.linkedin === "string" ? parseLinkedIn(value.linkedin) : null;
   const basic = props.filter(([k]) => !nested || !ADVANCED.has(k));
   const advanced = nested ? props.filter(([k]) => ADVANCED.has(k)) : [];
   const advancedSet = advanced.some(([k]) => value[k] !== undefined);
   return (
     <div className="fields">
       {basic.map(render)}
+      {post && "date" in (schema.properties ?? {}) && value.date !== post.date && (
+        <div className="field wide hint-row">
+          <button type="button" className="small" onClick={() => set("date", post.date)}>
+            Use the LinkedIn post's date ({post.date})
+          </button>
+        </div>
+      )}
+      {typeof value.linkedin === "string" && value.linkedin && !post && (
+        <div className="field wide small muted">That doesn't look like a LinkedIn post link (expected …/posts/…-activity-123… or …/feed/update/urn:li:activity:123…).</div>
+      )}
       {advanced.length > 0 && (
         <details className="advanced" open={advancedSet || undefined}>
           <summary>More options{advancedSet ? " (in use)" : ""}</summary>

@@ -43,11 +43,30 @@ out and prints "Available upon request" for references.
 
 ## Website (Jekyll, academic-homepage template)
 `data/site.yaml` points at your local clone of the website repo. The hub **owns** these paths there and
-rewrites them on every sync: `_data/profile.yml`, `_data/authors.yml`, `_news/`, `_publications/` and the
-CV PDF. Everything else (layouts, styles, images, `_data/display.yml`) is yours to edit by hand.
+rewrites them on every sync: `_data/profile.yml`, `_data/authors.yml`, `_data/navigation.yml`,
+`_data/events.yml`, `events.html`, `_news/`, `_publications/`, `assets/images/events/` and the CV PDF. Everything else (layouts, styles, images, `_data/display.yml`) is yours to edit by hand.
 
 Per-item flags work across all data files: `cv: false` (website only), `site: false` (CV only),
 `web: {...}` (website-only field overrides) and `blind: {...}` (blind-mode overrides).
+
+## Photos & events
+1. Drop photos into an inbox folder (set in **Settings → Inbox**). By default that's **My Drive/Hub Inbox**
+   on Google Drive (upload from your phone; it syncs to your Mac) and the local `inbox/` folder.
+2. In the dashboard, open **Photos inbox**, select photos and add them to a new or existing event.
+   HEIC (iPhone), JPEG, PNG and WebP all work.
+3. The hub writes web-sized copies (1600px, plus 600px thumbnails) to `media/events/<event>/` with all
+   metadata removed (including GPS location), moves each original to a `Processed` subfolder of its inbox
+   (nothing is deleted), and adds the photos to `data/events.yaml`.
+4. On the next publish, the website gets an **Events** page with a gallery per event, and the news feed
+   gets a line linking to it (turn that off per event with `news: false`).
+
+**LinkedIn:** paste a post's URL into an event or news item (`linkedin` field). The website links to it,
+and the dashboard offers to set the date from the post (LinkedIn post IDs encode their timestamp).
+
+## Finding new publications
+**Find publications** checks OpenAlex (a free, open index of scholarly works; Google Scholar has no API)
+for works by your author profile that aren't in `publications.yaml` yet, matched by OpenAlex ID, DOI or
+title. **Add** inserts one with authors, venue, year and DOI filled in; **skip** remembers your choice.
 
 ## Where things live
 
@@ -58,6 +77,7 @@ Per-item flags work across all data files: `cv: false` (website only), `site: fa
 | `data/settings.yaml` | blind mode, CV file name, publication group order/headings | yes |
 | `data/news.yaml`, `people.yaml`, `site.yaml` | website news, co-author names/links, website settings | yes |
 | `data/private.yaml` | phone + references (git-ignored) | yes |
+| `data/events.yaml` + `media/events/` | events and their processed photos | yes (via dashboard) |
 | `cv/main.tex`, `cv/structure.tex` | CV **design**: section order, headings, layout, fonts | yes |
 | `cv/generated/` | rendered sections | no (overwritten) |
 | `src/` | schema, loader, LaTeX renderers, CLI | code |
@@ -83,4 +103,4 @@ Your own name (`profile.citationName`) is bolded automatically in author lists.
 1. ✅ **Foundation:** data schema, CV generator, local compile
 2. ✅ **Website sync:** generate the Jekyll site's profile, authors, news and publications, copy in the CV, publish
 3. ✅ **Dashboard:** local web UI with forms for every section, live CV preview and a Publish button
-4. **Media and feeds:** a Google Drive "Hub Inbox" for photos, event galleries, LinkedIn post links, OpenAlex/Semantic Scholar publication sync
+4. ✅ **Media and feeds:** photo inbox (Google Drive or local), event galleries, LinkedIn post links, OpenAlex publication sync

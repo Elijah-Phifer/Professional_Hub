@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { api, ApiError, type BuildInfo, type FileMeta, type SiteStatus } from "./api.ts";
-import { Field, ObjectFields } from "./form.tsx";
+import { Choices, Field, ObjectFields } from "./form.tsx";
+import { PhotosPage, FindPubsPage } from "./pages.tsx";
 
 type Page = { id: string; label: string; file?: string; hint?: string };
 const NAV: { group: string; pages: Page[] }[] = [
@@ -10,7 +11,10 @@ const NAV: { group: string; pages: Page[] }[] = [
     pages: [
       { id: "profile", label: "Profile", file: "profile" },
       { id: "news", label: "News", file: "news", hint: "Website news feed. Newest on top." },
+      { id: "photos", label: "Photos inbox" },
+      { id: "events", label: "Events", file: "events", hint: "Each event gets a photo gallery on the website's Events page." },
       { id: "publications", label: "Publications", file: "publications" },
+      { id: "findpubs", label: "Find publications" },
       { id: "education", label: "Education", file: "education" },
       { id: "experience", label: "Experience", file: "experience", hint: "Research, teaching and industry positions. Order here is the order on the CV." },
       { id: "awards", label: "Awards", file: "awards" },
@@ -30,7 +34,7 @@ const NAV: { group: string; pages: Page[] }[] = [
   {
     group: "Settings",
     pages: [
-      { id: "settings", label: "CV settings", file: "settings" },
+      { id: "settings", label: "Settings", file: "settings", hint: "CV options, blind mode, photo inbox folders, publication sync." },
       { id: "private", label: "Private info", file: "private", hint: "Stored in data/private.yaml, which is never committed. Used only for your private CV." },
     ],
   },
@@ -48,6 +52,20 @@ export function App() {
   const [preview, setPreview] = useState<"private" | "public" | null>("private");
   const [pdfStamp, setPdfStamp] = useState(Date.now());
   const [toast, setToast] = useState<string | null>(null);
+  const [choices, setChoices] = useState<Record<string, string[]>>({});
+
+  // Publication groups come from CV settings + Website settings; reload after every save.
+  const loadChoices = useCallback(async () => {
+    const [settings, site] = await Promise.all([
+      api.get<{ value: { publicationGroups?: { key: string }[] } | null }>("/api/data/settings"),
+      api.get<{ value: { publicationGroups?: string[] } | null }>("/api/data/site"),
+    ]);
+    const groups = [...(settings.value?.publicationGroups ?? []).map((g) => g.key), ...(site.value?.publicationGroups ?? [])];
+    setChoices({ group: [...new Set(groups)] });
+  }, []);
+  useEffect(() => {
+    loadChoices().catch(() => {});
+  }, [loadChoices]);
 
   useEffect(() => {
     api.get<{ files: FileMeta[] }>("/api/meta").then((m) => setMeta(m.files));
@@ -91,6 +109,7 @@ export function App() {
   const fileMeta = current.file ? meta?.find((f) => f.name === current.file) : undefined;
 
   return (
+    <Choices.Provider value={choices}>
     <div className={`app ${preview ? "with-preview" : ""}`}>
       <nav className="sidebar">
         <div className="brand">Professional Hub</div>
@@ -118,6 +137,8 @@ export function App() {
       <main className="main">
         {current.id === "overview" && <Overview build={build} onBuild={rebuild} building={building} go={go} />}
         {current.id === "publish" && <Publish flash={flash} />}
+        {current.id === "photos" && <PhotosPage flash={flash} go={go} />}
+        {current.id === "findpubs" && <FindPubsPage flash={flash} />}
         {current.file && fileMeta && (
           <DataPage
             key={current.file}
@@ -127,6 +148,7 @@ export function App() {
             onSaved={(msg) => {
               flash(msg);
               rebuild();
+              loadChoices().catch(() => {});
             }}
           />
         )}
@@ -154,6 +176,7 @@ export function App() {
 
       {toast && <div className="toast">{toast}</div>}
     </div>
+    </Choices.Provider>
   );
 }
 

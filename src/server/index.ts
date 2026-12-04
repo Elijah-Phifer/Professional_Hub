@@ -1,4 +1,4 @@
-import { Hono } from "hono";
+import { Hono, type Context } from "hono";
 import { serve } from "@hono/node-server";
 import { serveStatic } from "@hono/node-server/serve-static";
 import { existsSync, readFileSync } from "node:fs";
@@ -12,6 +12,9 @@ import { ROOT, dataPath, validateFile, loadData, DataError } from "../lib/data.t
 import { updateYaml } from "../lib/yaml-write.ts";
 import { buildCv, pdfPath, type Variant, type BuildResult } from "../cv/build.ts";
 import { siteStatus, previewSite, publishSite } from "../site/publish.ts";
+import { listInbox, inboxThumb, assignPhotos, mediaFile, type AssignRequest } from "../media/inbox.ts";
+import { searchAuthors, findNewWorks, addWork, setAuthor, ignoreWork, type WorkCandidate } from "../pubs/openalex.ts";
+import { parseLinkedIn } from "../lib/linkedin.ts";
 
 const PORT = Number(process.env.HUB_PORT ?? 4321);
 const HOST = "127.0.0.1";
@@ -141,6 +144,52 @@ app.post("/api/site/publish", async (c) => {
     return c.json(errorBody(e), 500);
   }
 });
+
+// ---- photos -------------------------------------------------------------------------------
+
+const wrap = (fn: (c: Context) => Promise<Response>) => async (c: Context) => {
+  try {
+    return await fn(c);
+  } catch (e) {
+    return c.json(errorBody(e), 500);
+  }
+};
+
+app.get("/api/inbox", wrap(async (c) => c.json(await listInbox())));
+
+app.get("/api/inbox/thumb/:id", wrap(async (c) => c.body(new Uint8Array(await inboxThumb(c.req.param("id") ?? "")), 200, { "content-type": "image/jpeg", "cache-control": "max-age=3600" })));
+
+app.post("/api/inbox/assign", wrap(async (c) => {
+  const r = await assignPhotos(await c.req.json<AssignRequest>());
+  rebuild(); // keep the CV/preview in step (events don't change the CV, but data did)
+  return c.json(r);
+}));
+
+app.get("/api/media/*", wrap(async (c) => {
+  const rel = decodeURIComponent(c.req.path.replace(/^\/api\/media\//, ""));
+  return c.body(new Uint8Array(await mediaFile(rel)), 200, { "content-type": "image/jpeg", "cache-control": "no-cache" });
+}));
+
+// ---- LinkedIn & publications ----------------------------------------------------------------
+
+app.get("/api/linkedin/parse", (c) => c.json(parseLinkedIn(c.req.query("url") ?? "")));
+
+app.get("/api/pubs/authors", wrap(async (c) => c.json(await searchAuthors(c.req.query("name") ?? ""))));
+app.post("/api/pubs/author", wrap(async (c) => {
+  await setAuthor((await c.req.json<{ id: string }>()).id);
+  return c.json({ ok: true });
+}));
+app.post("/api/pubs/check", wrap(async (c) => c.json(await findNewWorks())));
+app.post("/api/pubs/add", wrap(async (c) => {
+  const { candidate, group } = await c.req.json<{ candidate: WorkCandidate; group: string }>();
+  const id = await addWork(candidate, group);
+  rebuild();
+  return c.json({ id });
+}));
+app.post("/api/pubs/ignore", wrap(async (c) => {
+  await ignoreWork((await c.req.json<{ openalex: string }>()).openalex);
+  return c.json({ ok: true });
+}));
 
 // ---- overview -----------------------------------------------------------------------------
 

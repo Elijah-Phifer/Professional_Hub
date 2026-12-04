@@ -38,6 +38,19 @@ export const Settings = z.object({
   publicationGroups: z.array(
     z.object({ key: z.string(), heading: z.string(), numbered: z.boolean().default(true) }),
   ),
+  inbox: z
+    .object({
+      folders: z.array(z.string()).describe('Photo inbox folders ("~" and a "*" in one folder name are allowed)'),
+      maxSize: z.number().int().default(1600).describe("Longest edge of website photos, in pixels"),
+      quality: z.number().int().min(40).max(100).default(82).describe("JPEG quality for website photos"),
+    })
+    .default({ folders: ["inbox"], maxSize: 1600, quality: 82 }),
+  publicationSync: z
+    .object({
+      openalexAuthorId: z.string().optional().describe("Your OpenAlex author id (A…); set from the Find publications page"),
+      ignored: z.array(z.string()).default([]).describe("OpenAlex works you chose not to add"),
+    })
+    .default({ ignored: [] }),
 });
 
 export const ContactRow = z
@@ -90,6 +103,7 @@ export const Publication = z
     abstract: z.string().optional().describe("Website only: a one or two sentence summary"),
     cover: z.string().optional().describe("Website only: image path in the site repo"),
     links: z.record(z.string(), z.string()).default({}).describe("pdf, code, preprint, doi, slides, ..."),
+    openalex: z.string().optional().describe("OpenAlex work id, set when added from Find publications"),
     ...flags,
   })
   .refine((p) => p.authors?.length || p.authorsText, {
@@ -151,10 +165,33 @@ export const Person = z.object({
   url: z.string().optional(),
 });
 
+const LinkedIn = z.string().optional().describe("URL of a LinkedIn post about this (paste it; the date can be read from it)");
+
 export const NewsItem = z.object({
   date: DateStr,
   title: z.string(),
   featured: z.boolean().default(false),
+  linkedin: LinkedIn,
+  ...flags,
+});
+
+export const Photo = z.object({
+  file: z.string().describe("Path under media/events/ (set automatically when you add photos from the inbox)"),
+  caption: z.string().optional(),
+  cover: z.boolean().optional().describe("Use as the event's cover photo"),
+});
+
+export const Event = z.object({
+  id: z.string().describe("Short unique name; also the photo folder name"),
+  date: DateStr,
+  endDate: DateStr.optional(),
+  title: z.string(),
+  location: z.string().optional(),
+  description: z.string().optional(),
+  photos: z.array(Photo).default([]),
+  linkedin: LinkedIn,
+  links: z.record(z.string(), z.string()).default({}),
+  news: z.boolean().default(true).describe("Also announce this event in the website news feed"),
   ...flags,
 });
 
@@ -176,6 +213,10 @@ export const Site = z.object({
   logos: z.record(z.string(), z.string()).default({}).describe("Organization name (or part of it) → logo path"),
   publicationGroups: z.array(z.string()).describe("Publication groups shown on the website"),
   experienceKinds: z.array(z.enum(["research", "teaching", "industry"])).default(["research"]),
+  navigation: z
+    .array(z.object({ name: z.string(), url: z.string() }))
+    .default([{ name: "Home", url: "/" }, { name: "Publications", url: "/publications" }, { name: "Events", url: "/events" }])
+    .describe("Website menu (an Events page is generated at /events)"),
 });
 
 export const Private = z.object({
@@ -196,16 +237,18 @@ export const files = {
   skills: z.array(SkillGroup),
   people: z.array(Person),
   news: z.array(NewsItem),
+  events: z.array(Event),
   site: Site,
   private: Private,
 } as const;
 
 export type FileName = keyof typeof files;
 /** Files that may be absent (a fresh clone of the public repo has no private.yaml). */
-export const optionalFiles: ReadonlySet<FileName> = new Set(["private", "people", "news"]);
+export const optionalFiles: ReadonlySet<FileName> = new Set(["private", "people", "news", "events"]);
 
 export type HubData = { [K in FileName]: z.output<(typeof files)[K]> };
 export type PublicationT = z.output<typeof Publication>;
 export type ExperienceT = z.output<typeof Experience>;
 export type EducationT = z.output<typeof Education>;
 export type ReferenceT = z.output<typeof Reference>;
+export type EventT = z.output<typeof Event>;

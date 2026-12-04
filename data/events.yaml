@@ -1,0 +1,4 @@
+# Events: talks, conferences, outreach, anything with photos. Each event gets a gallery on the
+# website's Events page and (unless news: false) a line in the news feed.
+# Add photos from the dashboard's Photos page; they're stored in media/events/<id>/.
+[]

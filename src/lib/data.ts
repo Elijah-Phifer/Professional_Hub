@@ -64,12 +64,25 @@ export function loadData(dataDir = DATA_DIR): HubData {
 function crossChecks(d: Partial<HubData>): string[] {
   const problems: string[] = [];
   if (d.publications && d.settings) {
-    const groups = new Set(d.settings.publicationGroups.map((g) => g.key));
-    for (const p of d.publications)
-      if (!groups.has(p.group))
-        problems.push(`publications.yaml → ${p.id}: group "${p.group}" is not in settings.publicationGroups`);
+    // A publication's group must be a CV group if it appears on the CV. Items left off the CV
+    // (cv: false) may use a website-only group; groups listed nowhere are always a mistake.
+    const cvGroups = new Set(d.settings.publicationGroups.map((g) => g.key));
+    const siteGroups = new Set(d.site?.publicationGroups ?? []);
+    for (const p of d.publications) {
+      if (p.cv !== false && !cvGroups.has(p.group))
+        problems.push(
+          `publications.yaml → ${p.id}: group "${p.group}" is not a CV publication group, so it can't be shown on the CV. ` +
+            `Add "${p.group}" under CV settings → Publication groups, or untick "On the CV" for this item.`,
+        );
+      else if (!cvGroups.has(p.group) && !siteGroups.has(p.group))
+        problems.push(`publications.yaml → ${p.id}: group "${p.group}" is not listed in CV settings or Website settings`);
+    }
   }
-  for (const name of ["education", "publications", "experience", "projects"] as const) {
+  for (const e of d.events ?? [])
+    for (const p of e.photos)
+      if (!existsSync(join(ROOT, "media", "events", p.file)))
+        problems.push(`events.yaml → ${e.id}: photo "${p.file}" is missing from media/events/`);
+  for (const name of ["education", "publications", "experience", "projects", "events"] as const) {
     const seen = new Set<string>();
     for (const item of d[name] ?? []) {
       if (seen.has(item.id)) problems.push(`${name}.yaml: duplicate id "${item.id}"`);

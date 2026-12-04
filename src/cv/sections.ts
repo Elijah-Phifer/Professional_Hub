@@ -54,10 +54,9 @@ function authorLine(p: PublicationT, me: string): { latex: string; raw: string }
 
 function publicationEntry(p: PublicationT, me: string, n?: number): string {
   const authors = authorLine(p, me);
-  let venue = "";
-  if (p.venue) {
-    venue = [p.venuePrefix, `\\textit{${md(p.venue)}}`, p.venueSuffix && esc(p.venueSuffix)].filter(Boolean).join(" ");
-  }
+  const venue = [p.venue && p.venuePrefix, p.venue && `\\textit{${md(p.venue)}}`, p.venueSuffix && esc(p.venueSuffix)]
+    .filter(Boolean)
+    .join(" ");
   const tail = [venue, p.venueDetails && md(p.venueDetails), !p.hideYear && String(p.year)].filter(Boolean).join(", ");
   const parts = [
     n !== undefined ? `\\textbf{[${n}]} ` : "",

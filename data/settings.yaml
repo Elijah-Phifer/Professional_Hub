@@ -14,3 +14,18 @@ publicationGroups:
   - { key: workshop, heading: Peer-Reviewed Workshop Papers, numbered: true }
   - { key: under-review, heading: Under Review, numbered: true }
   - { key: poster, heading: Posters, numbered: false }
+
+# Photo inbox: drop photos into any of these folders, then sort them into events from the
+# dashboard's Photos page. "~" is your home folder; a "*" may stand in for part of one folder name.
+# Originals are never deleted: after processing they move into a "Processed" subfolder.
+inbox:
+  folders:
+    - ~/Library/CloudStorage/GoogleDrive-*/My Drive/Hub Inbox   # Google Drive (upload from your phone)
+    - inbox                                                      # local folder in this repo (git-ignored)
+  maxSize: 1600
+  quality: 82
+
+# Publication sync with OpenAlex (free, open index of scholarly works; Google Scholar has no API).
+publicationSync:
+  ignored: []
+  openalexAuthorId: A5130555930

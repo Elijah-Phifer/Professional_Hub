@@ -1,9 +1,24 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { loadData } from "../lib/data.ts";
 import { run, runOk } from "../lib/proc.ts";
 import { buildCv } from "../cv/build.ts";
 import { generateSite, managedPaths, siteRepo } from "./generate.ts";
 
 const git = (repo: string, ...args: string[]) => runOk("git", args, { cwd: repo });
+
+/**
+ * Git rejects a whole command if any pathspec matches nothing (e.g. assets/images/events before your
+ * first event), so keep only paths that exist on disk or that git knows about (deleted files need staging).
+ */
+async function present(repo: string, paths: string[], ref?: "HEAD"): Promise<string[]> {
+  const out: string[] = [];
+  for (const p of paths) {
+    if (!ref && existsSync(join(repo, p))) out.push(p);
+    else if ((await run("git", ref ? ["ls-tree", "-r", "--name-only", ref, "--", p] : ["ls-files", "--", p], { cwd: repo })).stdout.trim()) out.push(p);
+  }
+  return out;
+}
 
 export interface SiteStatus {
   repo: string;
@@ -47,8 +62,9 @@ export async function previewSite(): Promise<SiteStatus & { diff: string }> {
   const status = await siteStatus();
   const data = loadData();
   // --intent-to-add lets new files show up in the diff too; it only marks paths, it stages no content.
-  await run("git", ["add", "--intent-to-add", "--", ...managedPaths(data)], { cwd: status.repo });
-  const diff = await git(status.repo, "diff", "--no-color", "--", ...managedPaths(data).filter((p) => !p.endsWith(".pdf")));
+  const paths = await present(status.repo, managedPaths(data));
+  await git(status.repo, "add", "--intent-to-add", "--", ...paths);
+  const diff = await git(status.repo, "diff", "--no-color", "--", ...paths.filter((p) => !p.endsWith(".pdf")));
   return { ...status, diff: diff.length > 60_000 ? diff.slice(0, 60_000) + "\n… (diff truncated)" : diff };
 }
 
@@ -72,9 +88,11 @@ export async function publishSite(message?: string): Promise<PublishResult> {
   const { behind } = await upstreamCounts(repo);
   if (behind > 0) {
     // Hub-owned files are regenerated anyway, so reset them before fast-forwarding to avoid conflicts.
-    await run("git", ["reset", "--quiet", "--", ...paths], { cwd: repo });
-    await run("git", ["checkout", "HEAD", "--", ...paths], { cwd: repo });
-    await run("git", ["clean", "-fdq", "--", ...paths], { cwd: repo });
+    const known = await present(repo, paths);
+    const inHead = await present(repo, paths, "HEAD");
+    if (known.length) await git(repo, "reset", "--quiet", "--", ...known);
+    if (inHead.length) await git(repo, "checkout", "HEAD", "--", ...inHead);
+    if (known.length) await git(repo, "clean", "-fdq", "--", ...known);
     const ff = await run("git", ["merge", "--ff-only", "@{u}"], { cwd: repo });
     if (ff.code !== 0)
       throw new Error(`the website repo has diverged from GitHub; resolve it in ${repo} first:\n${ff.stderr.trim()}`);
@@ -82,13 +100,21 @@ export async function publishSite(message?: string): Promise<PublishResult> {
 
   await buildCv();
   await generateSite(loadData());
-  await git(repo, "add", "-A", "--", ...paths);
-  const staged = (await git(repo, "diff", "--cached", "--name-only", "--", ...paths)).split("\n").filter(Boolean);
-  if (!staged.length) return { committed: false, message: "website already up to date", files: [] };
+  const live = await present(repo, paths);
+  await git(repo, "add", "-A", "--", ...live);
+  const staged = (await git(repo, "diff", "--cached", "--name-only", "--", ...live)).split("\n").filter(Boolean);
+  if (!staged.length) {
+    // Nothing new from the hub, but push any commits you made in the site repo yourself (e.g. a merged redesign).
+    if ((await upstreamCounts(repo)).ahead > 0) {
+      await git(repo, "push", "--quiet");
+      return { committed: false, message: "pushed your local website commits (no hub changes)", files: [] };
+    }
+    return { committed: false, message: "website already up to date", files: [] };
+  }
 
   const msg = message?.trim() || `Update from Professional Hub (${new Date().toISOString().slice(0, 10)})`;
   // Path-limited commit: anything else you had staged in the site repo stays staged, uncommitted.
-  await git(repo, "commit", "--quiet", "-m", msg, "--", ...paths);
+  await git(repo, "commit", "--quiet", "-m", msg, "--", ...live);
   await git(repo, "push", "--quiet");
   const commit = (await git(repo, "rev-parse", "--short", "HEAD")).trim();
   return { committed: true, commit, message: msg, files: staged };

@@ -7,3 +7,4 @@ cv/generated/
 data/private.yaml
 dist/private/
 dashboard/dist/
+inbox/

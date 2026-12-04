@@ -15,7 +15,15 @@ export function updateYaml(source: string, value: unknown): string {
   const root = doc.contents;
   const seqRoot = isSeq(root) && Array.isArray(value) && root.items.length > 0;
   const mapRoot = isMap(root) && isPlainObject(value) && root.items.length > 0;
-  if (!source.trim() || !(seqRoot || mapRoot)) return serialize(doc, syncNode(doc, root as Node | null, value));
+  if (!source.trim() || !(seqRoot || mapRoot)) {
+    // Empty or unusual file: rebuild the content, keeping the document's header comments.
+    // An empty `[]` / `{}` becomes a normal block list/map rather than staying inline.
+    const empty = (isSeq(root) || isMap(root)) && root.items.length === 0;
+    const next = empty ? (doc.createNode(value) as Node) : syncNode(doc, root as Node | null, value);
+    if (empty && root && "commentBefore" in root && root.commentBefore) next.commentBefore = root.commentBefore;
+    doc.contents = next as typeof doc.contents;
+    return doc.toString({ lineWidth: 0 });
+  }
 
   const blocks = splitBlocks(source, root as YAMLSeq | YAMLMap);
   // Spacing after a block: its own, or (for new blocks) the file's usual spacing between entries.
