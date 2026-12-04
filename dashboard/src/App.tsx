@@ -54,6 +54,21 @@ export function App() {
   const [pdfStamp, setPdfStamp] = useState(Date.now());
   const [toast, setToast] = useState<string | null>(null);
   const [choices, setChoices] = useState<Record<string, string[]>>({});
+  const [stopped, setStopped] = useState(false);
+
+  // Tell the server a dashboard is still open; it shuts itself down a few minutes after the last tab closes.
+  useEffect(() => {
+    const ping = () => api.get("/api/ping").catch(() => {});
+    const t = setInterval(ping, 60_000);
+    return () => clearInterval(t);
+  }, []);
+
+  const quit = async () => {
+    if (dirty && !window.confirm("You have unsaved changes on this page. Quit without saving?")) return;
+    setDirty(false);
+    await api.post("/api/quit").catch(() => {});
+    setStopped(true);
+  };
 
   // Publication groups come from CV settings + Website settings; reload after every save.
   const loadChoices = useCallback(async () => {
@@ -109,6 +124,14 @@ export function App() {
   const current = ALL_PAGES.find((p) => p.id === page) ?? ALL_PAGES[0]!;
   const fileMeta = current.file ? meta?.find((f) => f.name === current.file) : undefined;
 
+  if (stopped)
+    return (
+      <div className="stopped">
+        <h1>Professional Hub stopped</h1>
+        <p className="muted">You can close this tab. Open the hub again from its desktop icon (or <code>npm run dashboard</code>).</p>
+      </div>
+    );
+
   return (
     <Choices.Provider value={choices}>
     <div className={`app ${preview ? "with-preview" : ""}`}>
@@ -131,6 +154,9 @@ export function App() {
           <BuildBadge build={build} building={building} />
           <button className="block subtle" onClick={() => setPreview(preview ? null : "private")}>
             {preview ? "Hide CV preview" : "Show CV preview"}
+          </button>
+          <button className="block subtle quit" onClick={quit} title="Stop the hub's local server. It also stops by itself a few minutes after you close the dashboard.">
+            Quit hub
           </button>
         </div>
       </nav>

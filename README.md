@@ -30,6 +30,10 @@ clickable app for it:
 osacompile -o ~/Desktop/"Professional Hub.app" -e 'do shell script "'"$PWD"'/scripts/open-hub.sh > /dev/null 2>&1 &"'
 ```
 
+**Stopping the server:** press *Quit hub* at the bottom of the dashboard's sidebar, or just close
+the tab: the server stops itself 5 minutes after the last dashboard tab closes
+(`HUB_IDLE_MINUTES=0 npm run dashboard` keeps it running until Ctrl+C).
+
 **LinkedIn posts:** the dashboard's *LinkedIn posts* page lists posts shown as cards on the
 website's LinkedIn channel. Paste the post's link (or its whole *Embed* snippet) and the text to
 show; the date is read from the link. LinkedIn has no feed API for personal profiles, so posts are

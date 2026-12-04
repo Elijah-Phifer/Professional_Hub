@@ -152,3 +152,8 @@ input:focus, select:focus, textarea:focus { outline: 2px solid #b8c4dc; border-c
   .app.with-preview { grid-template-columns: 200px 1fr; }
   .preview { display: none; }
 }
+
+/* Quit button + "stopped" screen */
+.sidebar-foot .quit { margin-top: 4px; opacity: 0.75; }
+.sidebar-foot .quit:hover { opacity: 1; }
+.stopped { max-width: 520px; margin: 18vh auto; text-align: center; padding: 0 24px; }

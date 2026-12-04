@@ -25,11 +25,41 @@ const app = new Hono();
  * it binds to 127.0.0.1, rejects foreign Host headers (DNS rebinding), and requires a custom
  * header on writes, which a web page on another site cannot send without a CORS preflight we never grant.
  */
+/**
+ * Lifecycle: the server stops itself once no dashboard tab has been open for IDLE_MINUTES
+ * (open tabs ping /api/ping every minute), or immediately via the dashboard's Quit button.
+ * HUB_IDLE_MINUTES=0 keeps it running until Ctrl+C.
+ */
+const IDLE_MINUTES = Number(process.env.HUB_IDLE_MINUTES ?? 5);
+let lastSeen = Date.now();
+let inFlight = 0;
+function stop(reason: string) {
+  console.log(`Professional Hub stopped (${reason}).`);
+  process.exit(0);
+}
+if (IDLE_MINUTES > 0)
+  setInterval(() => {
+    if (inFlight === 0 && Date.now() - lastSeen > IDLE_MINUTES * 60_000) stop(`no dashboard open for ${IDLE_MINUTES} min`);
+  }, 15_000).unref();
+
 app.use("/api/*", async (c, next) => {
   const host = c.req.header("host") ?? "";
   if (host !== `127.0.0.1:${PORT}` && host !== `localhost:${PORT}`) return c.json({ error: "forbidden host" }, 403);
   if (c.req.method !== "GET" && c.req.header("x-hub") !== "1") return c.json({ error: "missing x-hub header" }, 403);
-  await next();
+  lastSeen = Date.now();
+  inFlight++;
+  try {
+    await next();
+  } finally {
+    inFlight--;
+    lastSeen = Date.now();
+  }
+});
+
+app.get("/api/ping", (c) => c.json({ ok: true, idleMinutes: IDLE_MINUTES }));
+app.post("/api/quit", (c) => {
+  setTimeout(() => stop("Quit from the dashboard"), 200);
+  return c.json({ ok: true });
 });
 
 const isFile = (name: string): name is FileName => Object.hasOwn(files, name);
