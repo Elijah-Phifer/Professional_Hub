@@ -1,0 +1,34 @@
+{
+  "name": "professional-hub",
+  "version": "0.1.0",
+  "description": "One place to manage a professional profile: CV, website, publications, events and photos, all generated from one set of data files.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "cv": "tsx src/cli/build-cv.ts",
+    "cv:tex": "tsx src/cli/build-cv.ts --no-compile",
+    "validate": "tsx src/cli/validate.ts",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p dashboard",
+    "site": "tsx src/cli/site.ts",
+    "dashboard": "vite build --config dashboard/vite.config.ts --logLevel warn && tsx src/server/index.ts",
+    "dashboard:dev": "vite --config dashboard/vite.config.ts"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@hono/node-server": "^2.1.11",
+    "hono": "^4.13.23",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  }
+}

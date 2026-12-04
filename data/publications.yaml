@@ -1,0 +1,119 @@
+# group: journal | conference | workshop | under-review | poster   (order/headings: settings.yaml)
+# Printed as: <authors>. <title>. [venuePrefix] *venue* [venueSuffix], [venueDetails], [year]. [award]
+# `blind:` overrides any field while settings.blindMode is true.
+# `featured: true` = show in "Selected Publications" on the website.
+
+- id: rose26-walking-packages
+  group: workshop
+  title: "The Walking Packages: A Survival Analysis of ROS Repositories"
+  authors: ["Freitas, J.", "Phifer, E.", "Fronchetti, F."]
+  venuePrefix: In
+  venue: 8th International Workshop on Robotics Software Engineering (RoSE '26)
+  venueDetails: co-located with ICRA 2026, CEUR Workshop Proceedings, vol. 4243, Vienna, Austria
+  year: 2026
+  award: Best Paper Award
+  featured: true
+
+- id: rose26-are-we-welcome
+  group: workshop
+  title: "Are We Welcome Here? A Preliminary Study of Newcomer Onboarding in the ROS Ecosystem"
+  authors: ["Freitas, J.", "Phifer, E.", "Fairuz, N.", "Fronchetti, F."]
+  venuePrefix: In
+  venue: 8th International Workshop on Robotics Software Engineering (RoSE '26)
+  venueDetails: co-located with ICRA 2026, CEUR Workshop Proceedings, vol. 4243, Vienna, Austria
+  year: 2026
+  featured: true
+
+# TODO: replace authorsText with the real author list (as `authors:`) once decisions are out.
+- id: chase27-newcomers
+  group: under-review
+  title: "We'd Love Your Help, We Just Don't Have Time: An Empirical Study of Newcomer Onboarding in Robotics Open-Source Projects"
+  authorsText: "[authors incl. **Phifer, E.**]"
+  venue: CHASE 2027
+  venueSuffix: (under review)
+  year: 2026
+  hideYear: true
+  blind: { authorsText: "**Phifer, E.**, et al.", venue: Under review, venueSuffix: "", hideYear: false }
+
+- id: cain27-manuals-to-ai
+  group: under-review
+  title: "From Manuals to Conversational AI: An Experimental User Study of Learning Resources in End-User Robot Programming"
+  authorsText: "[authors incl. **Phifer, E.**]"
+  venue: CAIN 2027
+  venueSuffix: (under review)
+  year: 2026
+  hideYear: true
+  blind: { authorsText: "**Phifer, E.**, et al.", venue: Under review, venueSuffix: "", hideYear: false }
+
+- id: cain27-pairstudio
+  group: under-review
+  title: "pAIrStudio: A Preliminary Study on Human-AI Collaboration in Industrial Robot Programming"
+  authorsText: "[authors incl. **Phifer, E.**]"
+  venue: CAIN 2027
+  venueSuffix: (under review)
+  year: 2026
+  hideYear: true
+  blind: { authorsText: "**Phifer, E.**, et al.", venue: Under review, venueSuffix: "", hideYear: false }
+
+# Not an ICSE-family venue and already public as a preprint, so it is shown in full.
+- id: paleobio-rjmcmc
+  group: under-review
+  title: Testing Character Evolution Models in Phylogenetic Paleobiology with Reversible Jump Markov-Chain Monte Carlo
+  authors: ["Phifer, E.", "Wright, D. F.", "Wagner, P. J.", "Wright, A. M."]
+  corresponding: "Wright, A. M."
+  venuePrefix: Submitted to
+  venue: Paleobiology
+  year: 2024
+  date: 2024-12-23
+  abstract: >-
+    Modern phylogenetic paleobiology allows for a meaningful synthesis of quantitative paleobiology and phylogenetics. However, in achieving this synthesis, we have opened new frontiers of questions about appropriate model choice. In this manuscript, we explore the idea of incorporating model uncertainty in phylogenetic estimation with reversible jump Markov-chain Monte Carlo (rjMCMC). Using a previously-published study as a guide, we re-evaluate the strength of evidence for subcomponents of the Fossilized Birth-Death (FBD) process, implemented as a joint model. Using a combination of simulations and an empirical dataset of Cambrian echinoderms, the Cincta, we explore the performance and implications of rjMCMC applied to paleobiological data. Our results highlight the advantages of integrating over multiple sources of uncertainty when making phylogenetic inferences from fossil data, and provide a framework for quantifying the full range of alternative evolutionary scenarios.
+  hideYear: true
+  links:
+    preprint: https://wright-lab.com/wp-content/uploads/2024/12/cinctansrjmcmc.pdf
+  featured: true
+
+# On the website since 2025 but not on the CV (cv: false). TODO: update or remove: CCSC SE 2025 has passed.
+- id: ccsc25-enlightden
+  group: under-review
+  title: "EnlightDen: A Software Solution for Supporting Students Without Established Study Habits"
+  authors: ["Phifer, E.", "Achee, B."]
+  venuePrefix: Submitted to
+  venue: CCSC SE 2025
+  year: 2025
+  date: 2025-06-19
+  hideYear: true
+  featured: true
+  cv: false
+  links:
+    code: https://github.com/Elijah-Phifer/EnlightDen
+  abstract: >-
+    With the help of federal student aid, higher education has become more financially attainable, allowing more students than ever the opportunity for economic upward mobility. However, while financial access to higher education may be improving, there is still a systemic void of support for learners of disadvantaged backgrounds, including students who can be described as: nontraditional, low socio-economic status, or having certain learning disabilities. These students often lack study skills, educational support (i.e. tutoring), and expendable time to dedicate to school due to time consuming responsibilities (i.e. maintaining a job to financially support oneself and/or multiple dependents). These observations in tandem with the alarming situation in the United States that involves a decline in reading literacy and math skills raise concerns about having to deal with an emerging national security issue and a situation that may limit the growth of the US economy in the future. EnlightDen uses AI to provide a personalized learning experience that addresses gaps in a student's academic support system by focusing on individual needs.
+
+- id: evolution25-poster
+  group: poster
+  title: "How Long is Long Enough? Evaluating Runtime in Bayesian Model Averaging"
+  authors: ["Languirand, K.", "Fontenot, S.", "Phifer, E.", "Wright, A. M."]
+  venue: Evolution 2025
+  venueDetails: June 2025, Athens, GA
+  year: 2025
+  hideYear: true
+
+- id: selu25-enlightden-poster
+  group: poster
+  title: "EnlightDen: A Software Solution for Supporting Students Without Established Study Habits"
+  authors: ["Phifer, E."]
+  venue: Southeastern Louisiana University Honors Research Showcase
+  venueDetails: April 2025, Hammond, LA
+  year: 2025
+  hideYear: true
+  links:
+    code: https://github.com/Elijah-Phifer/EnlightDen
+
+- id: selu23-ancestral-poster
+  group: poster
+  title: Estimating Ancestral Lineages from Evolutionary Hypotheses
+  authors: ["Phifer, E.", "Wright, A. M."]
+  venue: Southeastern Louisiana University Honors Research Showcase
+  venueDetails: April 2023, Hammond, LA
+  year: 2023
+  hideYear: true

@@ -1,0 +1,26 @@
+# Who you are. Used by the CV header and (later) the website profile card.
+name: Elijah Phifer II
+# How your name appears in author lists. Any author matching this is bolded automatically.
+citationName: Phifer, E.
+location: Baton Rouge, Louisiana, USA
+
+# Contact rows in the CV header. The left/right column split is by order: first half left.
+# `private: true` rows take their value from data/private.yaml (git-ignored) and appear only on
+# your private CV (dist/private/), never on the public CV, the website or GitHub.
+contact:
+  - { label: Phone, private: true }
+  - { label: Email, value: elijah.phifer@lsu.edu, url: "mailto:elijah.phifer@lsu.edu" }
+  - { label: Website, value: elijah-phifer.github.io, url: "https://elijah-phifer.github.io/" }
+  - { label: Location, value: "Baton Rouge, Louisiana, USA" }
+  - { label: LinkedIn, value: linkedin.com/in/elijahphifer, url: "https://www.linkedin.com/in/elijahphifer/" }
+
+links:
+  github: https://github.com/Elijah-Phifer
+  linkedin: https://www.linkedin.com/in/elijahphifer/
+  website: https://elijah-phifer.github.io/
+  scholar: "" # TODO: paste your Google Scholar profile URL
+
+researchInterests: >-
+  Software engineering for robotics, human-robot interaction, and educational technology.
+  My current work looks at how newcomers join robotics open-source communities and how novices
+  learn to program industrial robots, including with AI programming partners.

@@ -1,0 +1,9 @@
+# Copy to data/private.yaml (git-ignored) and fill in. Feeds only your private CV.
+contact:
+  - { label: Phone, value: (555) 555-5555 }
+references:
+  - name: Dr. Jane Doe
+    position: Professor
+    org: Example University
+    note: PhD Advisor
+    email: jane.doe@example.edu

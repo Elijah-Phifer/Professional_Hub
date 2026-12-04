@@ -1,0 +1,9 @@
+node_modules/
+build/
+cv/generated/
+.DS_Store
+*.zip
+# Personal contact info and references: never committed
+data/private.yaml
+dist/private/
+dashboard/dist/

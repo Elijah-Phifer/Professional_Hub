@@ -1,0 +1,16 @@
+# Double-anonymous review mode.
+# While any paper is under double-anonymous review (CAIN, CHASE, other ICSE tracks), keep this true.
+# Any item with a `blind:` block uses those overrides (or is hidden, with `blind: { hide: true }`).
+# Paper titles always show. After notifications come out, set to false.
+blindMode: true
+
+cv:
+  outputName: Elijah_Phifer_CV   # -> dist/Elijah_Phifer_CV.pdf
+
+# Order and headings of the publication groups on the CV.
+publicationGroups:
+  - { key: journal, heading: Journal Articles, numbered: true }
+  - { key: conference, heading: Peer-Reviewed Conference Papers, numbered: true }
+  - { key: workshop, heading: Peer-Reviewed Workshop Papers, numbered: true }
+  - { key: under-review, heading: Under Review, numbered: true }
+  - { key: poster, heading: Posters, numbered: false }

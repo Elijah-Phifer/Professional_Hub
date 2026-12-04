@@ -1,0 +1,102 @@
+# kind: research | teaching | industry  (each is its own CV section)
+# CV layout:  **<dates>: <title>**[, <unit>]   then a line with <org> [*(<note>)*]
+#   orgInline: true puts the org on the first line instead (", <org>").
+#   summary: a paragraph; bullets: a list. Either or both.
+
+- id: rise-gra
+  kind: research
+  title: Graduate Research Assistant
+  org: Robotics In Software Engineering (RISE) Lab - Louisiana State University
+  web: { org: Louisiana State University, title: Graduate Assistant at the RISE Lab }
+  start: 2025-08
+  end: present
+  bullets:
+    - text: >-
+        Study newcomer onboarding and project survival in the ROS ecosystem by mining
+        hundreds of GitHub-hosted ROS 2 package repositories and surveying package maintainers.
+    - text: >-
+        Run in-person user studies with an ABB GoFa collaborative robot on how novices learn
+        end-user robot programming, with mixed-methods analysis of logs, surveys, and chat transcripts.
+    - text: >-
+        Study human-AI pair programming for industrial robots with pAIrStudio, a web-based,
+        block-based programming environment with an embedded LLM partner.
+      blind:
+        text: >-
+          Study human-AI pair programming for industrial robots using a web-based,
+          block-based programming environment with an embedded LLM partner.
+
+- id: nrl-intern
+  kind: research
+  title: Student Intern (STEM Student Employment Program)
+  org: US Naval Research Laboratory
+  note: on leave while pursuing PhD at LSU
+  web: { org: U.S. Naval Research Laboratory, title: Graduate STEM Student Intern }
+  start: 2024-08
+  end: present
+  bullets:
+    - text: Research on geospatial human-in-the-loop machine learning.
+    - text: >-
+        Helped translate government research into Navy products by building a gRPC server and a Python
+        package that convert image-space data into real-world coordinates, along with data annotation GUIs in Tkinter and PyQt.
+
+- id: wright-lab-ura
+  kind: research
+  title: Undergraduate Research Assistant
+  org: Wright Lab - Southeastern Louisiana University
+  web: { org: Southeastern Louisiana University, title: Undergraduate Research Assistant at The Wright Lab }
+  start: 2023-01
+  end: 2025-05
+  bullets:
+    - text: >-
+        Statistical paleophylogenetics using simulated phylogenies under the Fossilized Birth-Death
+        process, comparing expected and observed numbers of sampled ancestors.
+    - text: >-
+        Assessed reversible-jump MCMC for Bayesian model selection on small morphological datasets
+        (Cinctans, an extinct echinoderm group) using RevBayes, R, and stochastic simulation.
+
+- id: lsu-gta
+  kind: teaching
+  title: Graduate Teaching Assistant
+  unit: Division of Computer Science & Engineering
+  org: Louisiana State University
+  start: 2025-08
+  end: present
+  dateLabel: Fall 2025 - Present
+  bullets:
+    - text: Software Development (Fall 2025)
+    - text: Agile Project Development (Spring 2026)
+    - text: Computer Organization and Design (Spring 2026, Fall 2026)
+
+- id: selu-energize-ta
+  kind: teaching
+  title: Teaching Assistant, Department of Computer Science
+  org: '*"Ignite, Inspire, Energize" Project* with Northshore Technical Community College and LaSTEM, Southeastern Louisiana University'
+  start: 2024-01
+  end: 2024-06
+  bullets:
+    - text: >-
+        Produced supplemental videos helping Louisiana high school teachers prepare for the
+        Computer Science Praxis exam; held office hours.
+
+- id: selu-tutor
+  kind: teaching
+  title: "Math and Computer Science Tutor; Student Administrator (2024 - 2025)"
+  org: Tinsley Learning Center - Southeastern Louisiana University
+  start: 2023-01
+  end: 2025-05
+  bullets:
+    - text: >-
+        Tutored high school algebra through upper-level courses (Calculus I-III, Numerical Methods,
+        Statistics). CRLA Level II Advanced Certified Tutor.
+    - text: As student administrator, ran tutor observations and trainings and organized team events.
+
+- id: agrisompo-intern
+  kind: industry
+  title: Software Engineering Intern
+  org: AgriSompo
+  orgInline: true
+  start: 2023-05
+  end: 2023-09
+  summary: >-
+    Built Databricks applications to monitor and analyze crop insurance data, with automated Python email alerts;
+    designed Power BI dashboards for daily data drops.

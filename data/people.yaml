@@ -1,0 +1,9 @@
+# Co-authors: maps the citation-style name used in publications.yaml to a full name and link
+# for the website. Anyone not listed here shows on the website exactly as cited.
+# (You are bolded automatically via profile.citationName.)
+- { cite: "Phifer, E.", name: Elijah Phifer }
+- { cite: "Fronchetti, F.", name: Felipe Fronchetti, url: "https://www.lsu.edu/eng/cse/people/faculty/fronchetti.php" }
+- { cite: "Wright, D. F.", name: David Wright, url: "https://scholar.google.com/citations?user=dVqMWqkAAAAJ&hl=en" }
+- { cite: "Wright, A. M.", name: April Wright, url: "https://scholar.google.com/citations?user=KDx9GIAAAAAJ&hl=en" }
+- { cite: "Wagner, P. J.", name: Peter Wagner, url: "https://scholar.google.com/citations?hl=en&user=_SVL3asAAAAJ&view_op=list_works&sortby=pubdate" }
+- { cite: "Achee, B.", name: Bonnie Achee, url: "https://www.southeastern.edu/employee/bonnie-achee/" }

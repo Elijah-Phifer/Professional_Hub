@@ -1,0 +1,41 @@
+# Printed as:  **<name>** (<context>, <year>). <description> <url>
+# TODO: add a GitHub/demo link to each project where one exists.
+
+- id: pairstudio
+  name: pAIrStudio
+  context: RISE Lab, LSU
+  year: "2026"
+  description: Web-based, block-based robot programming environment with an embedded LLM pair programmer.
+  url: https://riseatlsu.github.io/pAIrStudio/sandbox/
+  urlLabel: riseatlsu.github.io/pAIrStudio
+  blind: { hide: true }
+
+- id: tandem
+  name: Tandem
+  context: RISE Lab, LSU
+  year: "2026"
+  description: >-
+    Browser-based platform for programming collaborative robots with an AI partner,
+    built as a research tool for future user studies.
+  url: https://riseatlsu.github.io/Tandem/
+
+- id: enlightden
+  name: EnlightDen
+  context: Honors thesis and capstone
+  year: "2025"
+  description: Study-support software for students without established study habits.
+
+- id: planetsim
+  name: PlanetSim
+  year: "2024"
+  description: Dynamic N-body orbit simulator.
+
+- id: get-a-grip
+  name: Get-A-Grip
+  year: "2024"
+  description: Fully 3D-printed robotic hand controlled by a remote glove.
+
+- id: crypto-course
+  name: "Mathematical Foundations of Cryptography: A Short Course"
+  context: Honors project
+  year: "2024"

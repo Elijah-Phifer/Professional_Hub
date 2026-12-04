@@ -1,0 +1,34 @@
+# Dates are YYYY-MM (or YYYY). end: present for ongoing. dateLabel overrides the printed dates.
+# Website card: institution + `web.lines` (defaults to the degree line).
+- id: lsu-phd
+  degree: PhD
+  institution: Louisiana State University
+  start: 2025-08
+  end: present
+  details:
+    - Computer Science
+    - "Advisor: Dr. Felipe Fronchetti"
+  web:
+    lines: [Department of Computer Science and Engineering, Ph.D. Student]
+
+- id: lsu-ms
+  degree: MS
+  institution: Louisiana State University
+  end: 2027-05
+  dateLabel: Expected Spring 2027
+  details:
+    - Computer Science (completed concurrently with PhD)
+  site: false
+
+- id: selu-bs
+  degree: BS
+  distinction: Honors Diploma
+  institution: Southeastern Louisiana University
+  start: 2021-08
+  end: 2025-05
+  details:
+    - "**Major:** Computer Science - Scientific"
+    - "**Minor:** Mathematics"
+    - "**Honors Thesis:** EnlightDen: A Software Solution for Supporting Students Without Established Study Habits (Director: Dr. Ghassan Alkadi)"
+  web:
+    lines: ["B.S. in Computer Science, Math Minor, Honors Diploma"]

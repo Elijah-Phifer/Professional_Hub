@@ -1,0 +1,26 @@
+# Short one-line entries. Printed as:  **<role>**, <text>, <when>
+
+talks:
+  - { role: Invited Speaker, text: '"Where a Computer Science Degree Can Take You," *STEM Day, LSU University Laboratory School*', when: "2026" }
+  - { role: Presenter and Student Panelist, text: "*Teacher Leader Summit, Louisiana Department of Education*, with the Energize Project", when: "2026" }
+  - { role: Poster Presenter, text: "*Evolution 2025*, Athens, GA", when: "2025" }
+  - { role: Presenter, text: '"Creating Tests As A Method of Studying," *Prepare for Success: First Gen Seminar*, SELU', when: "2023" }
+  - { role: Presenter, text: '"Listy: A Small Business Owner''s Best Friend," *Industry Advisory Board, SELU Department of Computer Science*', when: "2022" }
+
+# TODO: if you've reviewed or sub-reviewed any papers, add it at the top of this list.
+# TODO: add your role (attendee/presenter) if you want to keep the
+#       Biogeographical Computing in R Workshop (Biogeography and Macroecology 2023).
+service:
+  - { role: Judge, text: "*FIRST* Tech Challenge, Hammond Qualifier", when: "2024 and 2026" }
+  - { role: Co-organizer, text: "hands-on OpenQASM quantum programming lab for LSU Computer Organization and Design (with J. Woodring)", when: "2026" }
+  - { role: Lead Organizer, text: "Qiskit Fall Fest, QuantumBR at LSU", when: "2025" }
+  - { role: STEM Education Volunteer, text: "Northshore Regional Airshow and Northshore STEM Coalition", when: "2025" }
+  - { role: Planning Committee Member and Coordinator, text: "Back-to-School Fest, SELU", when: "2025" }
+  - { role: Computer Science Student Volunteer, text: "Tangipahoa African American Heritage Museum", when: "2024" }
+
+leadership:
+  - { role: Vice President, text: "QuantumBR (quantum computing student organization), Louisiana State University", when: Fall 2025 }
+  - { role: Vice President/Secretary, text: "Upsilon Pi Epsilon (UPE), SELU Chapter", when: "2024 - 2025" }
+  - { role: Student Ambassador, text: "SELU College of Honors & Excellence", when: "2024 - 2025" }
+  - { role: President, text: "Southeastern Vegans (2023 - 2024) and Reconnect sustainability organization (2022 - 2023), SELU" }
+  - { role: Member, text: "Association for Computing Machinery (ACM), SELU", when: "2023 - 2025" }

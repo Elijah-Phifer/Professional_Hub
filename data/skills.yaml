@@ -1,0 +1,12 @@
+- label: Research methods
+  items: >-
+    controlled user studies, surveys, inductive thematic analysis,
+    mining software repositories, survival analysis, Bayesian inference
+- label: Languages
+  items: Python, R, Java, C/C++/C#, Julia
+- label: Tools
+  items: Git/GitHub API, pandas, Matplotlib, Tkinter/PyQt, gRPC, Unity, .NET, Power BI, RevBayes
+- label: Certifications
+  items: >-
+    CRLA Level II Advanced Certified Tutor (2024); IBM Practical Introduction
+    to Quantum-Safe Cryptography (2023)

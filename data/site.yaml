@@ -1,0 +1,42 @@
+# Website settings (Jekyll, academic-homepage template).
+# The hub OWNS these paths in the website repo and rewrites them on every sync:
+#   _data/profile.yml, _data/authors.yml, _news/, _publications/, and the CV PDF.
+# Everything else there (layouts, styles, images, _data/display.yml) is yours to edit by hand.
+
+repoPath: ../elijah-phifer.github.io
+cvPath: assets/images/etc/Elijah_Phifer_CV.pdf
+
+primaryName: Elijah Phifer
+secondaryName: ""
+navbarName: Elijah Phifer
+email: elijah.phifer@lsu.edu
+github: Elijah-Phifer
+linkedin: elijahphifer
+# gscholar: ""   # TODO: your Google Scholar user id (the `user=` part of your profile URL)
+
+portrait: /assets/images/photos/2FA7E613-1678-4FA6-A7D9-141B42067DCD_1_105_c.jpeg
+portraitCaption: My headshot from when I was a tutor at Southeastern Louisiana University!
+
+shortBio: |-
+  I'm currently a first-year PhD student in Computer Science at [Louisiana State University (LSU)](https://www.lsu.edu/eng/cse/index.php),
+  focused at the intersection of software engineering and robotics.
+
+  My primary interests lie in [Human-Robot Interaction (HRI)](https://en.wikipedia.org/wiki/Human%E2%80%93robot_interaction)
+  and human-machine teams, particularly exploring how we can enable more intuitive and effective collaboration.
+  My recent work focuses on conversational robot programming,
+  investigating how natural language and dialogue can empower users to program robots with greater ease and flexibility.
+
+positions:
+  - { name: Research Assistant at Louisiana State University under the RISE Lab, logo: /assets/images/badges/tiger_logo.png }
+  - { name: Graduate STEM Student Intern at the U.S. Naval Research Laboratory }
+
+# Organization name (or any part of it) -> logo shown next to education/experience entries.
+logos:
+  Louisiana State University: /assets/images/badges/tiger_logo.png
+  Southeastern Louisiana University: /assets/images/badges/lion_logo.png
+  Naval Research Laboratory: /assets/images/badges/NRLlogo.png
+
+# Publication groups shown on the website (posters stay CV-only).
+publicationGroups: [journal, conference, workshop, under-review]
+# Which experience kinds appear in the homepage Experience card.
+experienceKinds: [research]

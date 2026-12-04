@@ -1,0 +1,108 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Wilson Resume/CV -- Professional Hub edition
+% XeLaTeX Template
+%
+% DESIGN lives in this file and structure.tex: edit freely.
+% CONTENT lives in ../data/*.yaml and is rendered into generated/*.tex by `npm run cv`.
+% Do not edit generated/ by hand; it is overwritten on every build.
+% Version 1.0 (22/1/2015)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% Howard Wilson (https://github.com/watsonbox/cv_template_2004) with
+% extensive modifications by Vel (vel@latextemplates.com)
+%
+% License:
+% CC BY-NC-SA 3.0 (http://creativecommons.org/licenses/by-nc-sa/3.0/)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[10pt]{article} % Default font size
+
+\usepackage[margin=1in]{geometry}
+\newcommand\tab[1][1cm]{\hspace*{#1}}
+\setlength{\tabcolsep}{0in}
+\setlength{\topskip}{0mm}
+\setlength{\parindent}{1cm}
+\usepackage{breakcites}
+\usepackage[hidelinks, breaklinks=true]{hyperref} % loaded once
+\usepackage{bbding,pifont} % two dingbat fonts
+\usepackage{graphicx}
+\usepackage{xcolor}
+
+\input{structure.tex} % Include the file specifying document layout
+
+\usepackage{multicol}
+\usepackage{enumitem}
+\setlist[itemize]{leftmargin=1.5em, itemsep=1pt, topsep=2pt}
+
+% Best paper marker; the generator emits \bestpaper after award-winning entries.
+\newcommand{\bestpaper}{\,\textcolor{red!70!black}{\textbf{(Best Paper Award)}}}
+
+% Blind mode (double-anonymous review) is now set in data/settings.yaml (blindMode).
+
+%----------------------------------------------------------------------------------------
+
+\begin{document}
+
+\input{generated/header.tex}
+
+%----------------------------------------------------------------------------------------
+\section{Education}
+\input{generated/education.tex}
+
+%----------------------------------------------------------------------------------------
+\section{Research Interests}
+\input{generated/research-interests.tex}
+
+%----------------------------------------------------------------------------------------
+\section{Publications}
+\input{generated/publications.tex}
+
+%----------------------------------------------------------------------------------------
+\section{Awards and Honors}
+\input{generated/awards.tex}
+
+%----------------------------------------------------------------------------------------
+\section{Research Experience}
+\input{generated/experience-research.tex}
+
+%----------------------------------------------------------------------------------------
+\section{Teaching and Mentoring}
+\input{generated/experience-teaching.tex}
+
+%----------------------------------------------------------------------------------------
+\section{Industry Experience}
+\input{generated/experience-industry.tex}
+
+%----------------------------------------------------------------------------------------
+\section{Talks and Presentations}
+\input{generated/talks.tex}
+
+%----------------------------------------------------------------------------------------
+\section{Service and Outreach}
+\input{generated/service.tex}
+
+%----------------------------------------------------------------------------------------
+\section{Leadership and Memberships}
+\input{generated/leadership.tex}
+
+%----------------------------------------------------------------------------------------
+\section{Selected Projects}
+\input{generated/projects.tex}
+
+%----------------------------------------------------------------------------------------
+\section{Skills}
+\input{generated/skills.tex}
+
+%----------------------------------------------------------------------------------------
+\section{References}
+\input{generated/references.tex}
+
+\end{document}

@@ -1,0 +1,8 @@
+# year is printed as-is, so ranges like "2021 - 2025" are fine.
+- { year: "2026", text: "Best Paper Award, 8th International Workshop on Robotics Software Engineering (RoSE '26), co-located with ICRA." }
+- { year: "2025", text: "Outstanding Graduating Senior Award in Computer Science, SELU College of Science and Technology." }
+- { year: "2025", text: "Senior Tutor Leadership Award and Graduating Tutor Award, SELU College of Honors & Excellence." }
+- { year: "2025", text: "Honors Diploma, Southeastern Louisiana University." }
+- { year: "2024", text: "Thirteen Club Honors Recognition.", cv: false }
+- { year: "2024", text: "Thomas F. Higginbotham Scholarship Award." }
+- { year: "2021 - 2025", text: "President's List (every semester); Honors Program; TOPS Opportunity Award." }

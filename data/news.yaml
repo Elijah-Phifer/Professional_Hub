@@ -1,0 +1,15 @@
+# Website news feed (newest first is fine, but order doesn't matter: it's sorted by date).
+# title supports **bold**, *italic*, [links](url). featured: true adds a "Featured" badge.
+
+- date: 2025-08-25
+  title: Starting my PhD at LSU, working in the [RISE lab](https://riseatlsu.github.io/) under [Dr. Felipe Fronchetti](https://www.lsu.edu/eng/cse/people/faculty/fronchetti.php)
+  featured: true
+
+- date: 2025-05-17
+  title: Graduated from Southeastern Louisiana University with an Honors Diploma in Computer Science and a minor in Math
+
+- date: 2025-04-17
+  title: 'Defended my senior honors thesis: "EnlightDen: A Software Solution for Supporting Students Without Established Study Habits"'
+
+- date: 2024-08-21
+  title: Started Internship at the **U.S. Naval Research Laboratory at the Stennis Space Center**
